@@ -1,5 +1,5 @@
 
-name: Extract Halo Client
+name: HaloZip
 
 on:
   workflow_dispatch:
