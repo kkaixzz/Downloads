@@ -1,0 +1,29 @@
+
+name: Extract Halo Client
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          mkdir -p halo-client
+          unzip -o halo-client.zip -d halo-client
+
+      - name: Save extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add halo-client/
+          git commit -m "Extract Halo Client project" || echo "Nothing to commit"
+          git push
