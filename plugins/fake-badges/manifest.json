@@ -1,0 +1,14 @@
+{
+  "name": "Fake Badges",
+  "description": "Add clearly labelled fake profile badges using Distra's native plugin APIs.",
+  "version": "3.0.0",
+  "main": "index.js",
+  "authors": [
+    {
+      "name": "Kkaixzz"
+    }
+  ],
+  "distra": {
+    "spec": 1
+  }
+}
