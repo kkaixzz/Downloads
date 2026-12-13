@@ -62,7 +62,7 @@
         if (store.roundSurfaces) {
             for (const key of RADIUS_KEYS) {
                 const value = style[key];
-                if (typeof value !== "number" || value <= 0 || value >= CIRCLE_LIMIT) continue;
+                if (typeof value !== "number" || value <= 0 || (store.keepPills && value >= CIRCLE_LIMIT)) continue;
                 const polished = Math.max(10, Math.min(18, value));
                 if (polished !== value) edit()[key] = polished;
             }
@@ -112,7 +112,7 @@
             let child;
             try { child = value[key]; } catch (_) { continue; }
             if (RADIUS_KEYS.includes(key) && store.roundSurfaces &&
-                typeof child === "number" && child > 0 && child < CIRCLE_LIMIT) {
+                typeof child === "number" && child > 0 && (!store.keepPills || child < CIRCLE_LIMIT)) {
                 const polished = Math.max(10, Math.min(18, child));
                 if (polished !== child) rememberSet(value, key, polished);
             } else if (child && typeof child === "object") {
@@ -220,7 +220,8 @@
                 value: store.keepPills,
                 onValueChange: value => {
                     store.keepPills = value;
-                    showToast("Circle preservation preference saved");
+                    reapply();
+                    showToast("Circle preservation preference updated");
                 }
             }),
             React.createElement(FormDivider, null),
