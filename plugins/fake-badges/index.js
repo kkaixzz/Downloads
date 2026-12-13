@@ -53,6 +53,7 @@
   const PREFIX = "distra-fake-badge-";
   const BIO_LIMIT = 190;
   let pluginApi = null;
+  let badgeHookAvailable = false;
   const ICON_BASE = "https://cdn.discordapp.com/badge-icons/";
   const toTags = value => Array.from(value,char=>String.fromCodePoint(char.charCodeAt(0)+0xE0000)).join("");
   const OPEN = toTags("{DB:");
@@ -93,10 +94,10 @@
       const useBadgesModule = api.metro.findByName("useBadges",false);
       if (!useBadgesModule || typeof useBadgesModule.default !== "function") {
         api.logger.warn("Discord useBadges hook was not found; fake badges cannot be rendered on profiles on this build.");
-        this.badgeHookAvailable = false;
+        badgeHookAvailable = false;
         return;
       }
-      this.badgeHookAvailable = true;
+      badgeHookAvailable = true;
       api.patcher.after("default",useBadgesModule,([user],originalBadges)=>{
         if (!Array.isArray(originalBadges)) return;
         const userId = user && (user.userId || user.id);
@@ -111,7 +112,7 @@
       api.logger.info("Fake Badges started using Distra's native profile badge hook.");
     },
     stop() {
-      this.badgeHookAvailable = false;
+      badgeHookAvailable = false;
     },
     SettingsComponent: function FakeBadgesSettings() {
       const api = pluginApi;
@@ -213,6 +214,7 @@
         h(View,{style:styles.hero},
           h(Text,{style:styles.title},"FAKE BADGES"),
           h(Text,{style:styles.muted},"Choose profile badges. They use Discord's badge artwork, but their labels always say “fake, self-assigned with Distra”. They are not real Discord achievements."),
+          h(Text,{style:badgeHookAvailable?styles.muted:styles.error},badgeHookAvailable?"Profile badge hook detected. Changes can render on profiles after saving.":"This Distra build does not expose the profile badge hook. Saving is disabled because the badges would not render."),
           h(Text,{style:{color:"#cbd0d9",fontSize:12,fontWeight:"700",marginTop:10}},selected.length+" selected")
         ),
         h(View,{style:styles.group},
@@ -240,7 +242,7 @@
           losesEmoji?h(Text,{style:styles.warning},"Warning: Discord may convert custom emoji in your About Me into plain text when saving."):null,
           losesEmoji?h(Pressable,{onPress:()=>setAckEmoji(v=>!v),style:{flexDirection:"row",alignItems:"center",marginTop:10}},h(Text,{style:{color:"#ddd",fontSize:12}},(ackEmoji?"☑ ":"□ ")+"I understand the emoji warning.")):null,
           error?h(Text,{style:styles.error},error):null,
-          btn(saving?"Saving...":"Save to profile",save,!dirty||tooLong||saving||(losesEmoji&&!ackEmoji),false),
+          btn(saving?"Saving...":"Save to profile",save,!badgeHookAvailable||!dirty||tooLong||saving||(losesEmoji&&!ackEmoji),false),
           dirty?btn("Undo changes",()=>{setDraft(null);setAboutDraft(null);setAckEmoji(false)},saving,true):null
         ),
         h(Text,{style:{color:"#666",fontSize:10,lineHeight:15,marginTop:14}},"These are client-side profile decorations. They do not grant permissions, subscriptions, staff status or genuine Discord badges. Other Distra users with the compatible plugin may also see the labels marked fake.")
