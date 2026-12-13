@@ -190,8 +190,10 @@
 
     function Settings() {
         const { FormSwitchRow, FormRow, FormDivider } = ui.components.Forms;
+        const [, forceUpdate] = React.useState(0);
         const toggle = (key, label) => value => {
             store[key] = value;
+            forceUpdate(n => n + 1);
             reapply();
             showToast(label);
         };
@@ -219,6 +221,7 @@
                 value: store.keepPills,
                 onValueChange: value => {
                     store.keepPills = value;
+                    forceUpdate(n => n + 1);
                     reapply();
                     showToast("Circle preservation preference updated");
                 }
