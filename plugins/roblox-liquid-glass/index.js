@@ -1,9 +1,9 @@
 (() => {
-    const { patcher, metro, storage: storageApi, ui, logger } = vendetta;
+    const { patcher, metro, ui, logger } = vendetta;
     const { React, ReactNative } = metro.common;
     const { StyleSheet, ScrollView } = ReactNative;
     const { showToast } = ui.toasts;
-    const store = vendetta.plugin.storage;
+    const store = { roundSurfaces: true, glassEdges: true, keepPills: true };
 
     const RADIUS_KEYS = [
         "borderRadius", "borderTopLeftRadius", "borderTopRightRadius",
@@ -190,7 +190,6 @@
 
     function Settings() {
         const { FormSwitchRow, FormRow, FormDivider } = ui.components.Forms;
-        storageApi.useProxy(store);
         const toggle = (key, label) => value => {
             store[key] = value;
             reapply();
