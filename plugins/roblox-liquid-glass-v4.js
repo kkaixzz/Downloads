@@ -2,7 +2,7 @@
   "use strict";
 
   const api = globalThis.enmity;
-  const NAME = "Roblox Liquid Glass";
+  const NAME = "OLDV0";
   const VERSION = "4.0.0";
   const DEFAULTS = {
     rounded: true,
@@ -147,12 +147,12 @@
     const Pressable = RN.Pressable;
 
     const palette = {
-      bg: "#111722",
-      card: "#1b2636",
-      blue: "#3b82f6",
-      text: "#f4f7fb",
-      muted: "#aab7c8",
-      line: "rgba(255,255,255,0.10)"
+      bg: "#000000",
+      card: "#080808",
+      blue: "#b9bec8",
+      text: "#f5f5f5",
+      muted: "#929292",
+      line: "rgba(255,255,255,0.09)"
     };
 
     function SettingRow({ title, detail, setting }) {
@@ -174,7 +174,7 @@
             setValue(next);
             setSetting(setting, next);
           },
-          trackColor: { false: "#465264", true: palette.blue },
+          trackColor: { false: "#303030", true: palette.blue },
           thumbColor: "#ffffff"
         })
       );
@@ -191,13 +191,13 @@
       style: { flex: 1, backgroundColor: palette.bg },
       contentContainerStyle: { padding: 16, paddingBottom: 32 }
     },
-      h(View, { style: { padding: 18, borderRadius: 20, backgroundColor: "#172b49", borderWidth: 1, borderColor: "rgba(105,165,255,0.35)", marginBottom: 18 } },
-        h(Text, { style: { color: "#ffffff", fontSize: 21, fontWeight: "900" } }, "ROBLOX LIQUID GLASS"),
-        h(Text, { style: { color: "#c5d9f5", fontSize: 12, marginTop: 5 } }, "Version " + VERSION + "  •  Keep Discord navigation, refresh its look.")
+      h(View, { style: { padding: 18, borderRadius: 20, backgroundColor: "#090909", borderWidth: 1, borderColor: "rgba(255,255,255,0.12)", marginBottom: 18 } },
+        h(Text, { style: { color: "#ffffff", fontSize: 21, fontWeight: "900" } }, "OLDV0"),
+        h(Text, { style: { color: "#a6a6a6", fontSize: 12, marginTop: 5 } }, "VERSION " + VERSION + "  /  Pure OLED black. Minimal, precise, understated.")
       ),
       h(Section, { title: "Appearance" },
         h(SettingRow, { title: "Rounded surfaces", detail: "Softer corners on existing cards and panels.", setting: "rounded" }),
-        h(SettingRow, { title: "Liquid Glass edges", detail: "Subtle light borders on colored surfaces.", setting: "glassEdges" }),
+        h(SettingRow, { title: "Liquid Glass edges", detail: "Fine graphite-white edges for restrained contrast.", setting: "glassEdges" }),
         h(SettingRow, { title: "Compact spacing", detail: "Slightly tighter padding and gaps where supported.", setting: "compact" })
       ),
       h(Section, { title: "Interface polish" },
@@ -208,21 +208,21 @@
         onPress: () => {
           Object.keys(DEFAULTS).forEach(key => setSetting(key, DEFAULTS[key]));
         },
-        style: { padding: 14, borderRadius: 14, backgroundColor: "#26364d", alignItems: "center", borderWidth: 1, borderColor: palette.line }
+        style: { padding: 14, borderRadius: 14, backgroundColor: "#111111", alignItems: "center", borderWidth: 1, borderColor: palette.line }
       }, h(Text, { style: { color: palette.text, fontWeight: "700" } }, "Restore default settings")),
       h(Text, { style: { color: palette.muted, fontSize: 11, marginTop: 14, lineHeight: 16 } },
-        "This plugin enhances existing Discord components. It does not replace Discord navigation, create Roblox account features, or provide true system-level backdrop blur. Some styles depend on the current Distra/Discord version.")
+        "This plugin enhances existing Discord components. It does not replace Discord navigation, create external account features, or provide true system-level backdrop blur. Some styles depend on the current Distra/Discord version.")
     );
   }
 
   if (!api || !api.plugins || typeof api.plugins.registerPlugin !== "function") {
-    throw new Error("Roblox Liquid Glass v4 requires Distra's Enmity-compatible plugin loader.");
+    throw new Error("OLDV0 v4 requires Distra's Enmity-compatible plugin loader.");
   }
 
   api.plugins.registerPlugin({
     name: NAME,
     version: VERSION,
-    description: "Roblox-inspired visual enhancement with configurable Liquid Glass styling and compact layout options.",
+    description: "OLED-black Discord visual enhancement with configurable Liquid Glass styling and compact layout options.",
     authors: [{ name: "Kkaixzz" }],
     onStart,
     onStop,
