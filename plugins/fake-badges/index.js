@@ -52,6 +52,7 @@
   const BY_CODE = new Map(ALL_BADGES.map(badge=>[badge.code,badge]));
   const PREFIX = "distra-fake-badge-";
   const BIO_LIMIT = 190;
+  let pluginApi = null;
   const ICON_BASE = "https://cdn.discordapp.com/badge-icons/";
   const toTags = value => Array.from(value,char=>String.fromCodePoint(char.charCodeAt(0)+0xE0000)).join("");
   const OPEN = toTags("{DB:");
@@ -87,7 +88,7 @@
 
   return definePlugin({
     async start(api) {
-      this.api = api;
+      pluginApi = api;
       this.profileStore = api.metro.findByStoreName("UserProfileStore");
       const useBadgesModule = api.metro.findByName("useBadges",false);
       if (!useBadgesModule || typeof useBadgesModule.default !== "function") {
@@ -113,6 +114,7 @@
       this.badgeHookAvailable = false;
     },
     SettingsComponent: function FakeBadgesSettings() {
+      const api = pluginApi;
       const React = api.common.React;
       const RN = api.common.ReactNative;
       const h = React.createElement;
