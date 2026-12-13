@@ -161,7 +161,7 @@
       const nextBio = encode(about,selected);
       const tooLong = nextBio.length > BIO_LIMIT;
       const dirty = codes(selected)!==codes(saved) || about!==stripPayload(bio || "");
-      const losesEmoji = /<a?:\\w+:\\d+>/.test(about) && !(user && user.premiumType);
+      const losesEmoji = /<a?:\w+:\d+>/.test(about) && !(user && user.premiumType);
       const styles = {
         page:{flex:1,backgroundColor:"#080808"},
         pad:{padding:15,paddingBottom:36},
