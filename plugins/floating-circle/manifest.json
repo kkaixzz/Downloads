@@ -1,0 +1,14 @@
+{
+  "name": "Floating Circle",
+  "version": "1.0.0",
+  "description": "Adds a blank draggable floating circle overlay to Distra.",
+  "authors": [
+    {
+      "name": "Kkaixzz"
+    }
+  ],
+  "main": "index.js",
+  "distra": {
+    "spec": 1
+  }
+}
