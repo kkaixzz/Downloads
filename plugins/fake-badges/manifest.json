@@ -1,11 +1,14 @@
 {
-  "name": "Fake Badges",
-  "description": "Add clearly labelled fake profile badges using Distra's native plugin APIs.",
-  "version": "3.0.0",
+  "name": "Profile Badge Studio",
+  "description": "Create clearly labelled fake Discord profile badges with Distra's native badge hook.",
+  "version": "3.0.1",
   "main": "index.js",
   "authors": [
     {
       "name": "Kkaixzz"
+    },
+    {
+      "name": "Distra Fake Badges implementation (inspiration)"
     }
   ],
   "distra": {
