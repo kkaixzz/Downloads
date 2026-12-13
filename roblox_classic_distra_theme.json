@@ -1,0 +1,138 @@
+{
+  "name": "Roblox Classic",
+  "description": "A Roblox-inspired Discord theme with classic blue accents and charcoal UI.",
+  "authors": [
+    {
+      "name": "ChatGPT"
+    }
+  ],
+  "spec": 2,
+  "semanticColors": {
+    "HEADER_PRIMARY": [
+      "#FFFFFF"
+    ],
+    "HEADER_SECONDARY": [
+      "#B8C2CC"
+    ],
+    "TEXT_NORMAL": [
+      "#E6EAF0"
+    ],
+    "TEXT_MUTED": [
+      "#8B949E"
+    ],
+    "TEXT_LINK": [
+      "#00A2FF"
+    ],
+    "INTERACTIVE_NORMAL": [
+      "#B8C2CC"
+    ],
+    "INTERACTIVE_HOVER": [
+      "#FFFFFF"
+    ],
+    "INTERACTIVE_ACTIVE": [
+      "#00A2FF"
+    ],
+    "INTERACTIVE_MUTED": [
+      "#59636E"
+    ],
+    "BACKGROUND_PRIMARY": [
+      "#191B1D"
+    ],
+    "BACKGROUND_SECONDARY": [
+      "#232629"
+    ],
+    "BACKGROUND_SECONDARY_ALT": [
+      "#292D31"
+    ],
+    "BACKGROUND_TERTIARY": [
+      "#111315"
+    ],
+    "BACKGROUND_ACCENT": [
+      "#343A40"
+    ],
+    "BACKGROUND_FLOATING": [
+      "#202326"
+    ],
+    "BACKGROUND_MOBILE_PRIMARY": [
+      "#191B1D"
+    ],
+    "BACKGROUND_MOBILE_SECONDARY": [
+      "#232629"
+    ],
+    "BACKGROUND_NESTED_FLOATING": [
+      "#17191B"
+    ],
+    "BACKGROUND_MESSAGE_HOVER": [
+      "#292D31"
+    ],
+    "BACKGROUND_MODIFIER_HOVER": [
+      "#2C3136"
+    ],
+    "BACKGROUND_MODIFIER_ACTIVE": [
+      "#343A40"
+    ],
+    "BACKGROUND_MODIFIER_SELECTED": [
+      "#263B4A"
+    ],
+    "BACKGROUND_MODIFIER_ACCENT": [
+      "#3A4148"
+    ],
+    "SCROLLBAR_THIN_THUMB": [
+      "#4A535C"
+    ],
+    "SCROLLBAR_THIN_TRACK": [
+      "transparent"
+    ],
+    "SCROLLBAR_AUTO_THUMB": [
+      "#59636E"
+    ],
+    "SCROLLBAR_AUTO_TRACK": [
+      "#232629"
+    ],
+    "CHANNELTEXTAREA_BACKGROUND": [
+      "#292D31"
+    ],
+    "CHANNELS_DEFAULT": [
+      "#AAB4BE"
+    ],
+    "TEXT_DANGER": [
+      "#ED4245"
+    ],
+    "KEYBOARD": [
+      "#191B1D"
+    ],
+    "CHANNEL_ICON": [
+      "#AAB4BE"
+    ],
+    "CHAT_BACKGROUND": [
+      "#191B1D"
+    ],
+    "SPOILER_HIDDEN_BACKGROUND": [
+      "#343A40"
+    ],
+    "SPOILER_REVEALED_BACKGROUND": [
+      "#59636E"
+    ]
+  },
+  "rawColors": {
+    "PRIMARY_100": "#D6F1FF",
+    "PRIMARY_200": "#A8DFFF",
+    "PRIMARY_300": "#70C7FF",
+    "PRIMARY_360": "#39B5FF",
+    "PRIMARY_400": "#00A2FF",
+    "PRIMARY_500": "#0077CC",
+    "PRIMARY_600": "#005999",
+    "PRIMARY_630": "#232629",
+    "PRIMARY_660": "#292D31",
+    "PRIMARY_700": "#191B1D",
+    "PRIMARY_800": "#111315",
+    "BRAND_260": "#70C7FF",
+    "BRAND_360": "#39B5FF",
+    "BRAND_500": "#00A2FF",
+    "BRAND_560": "#0077CC",
+    "WHITE_500": "#FFFFFF",
+    "YELLOW_300": "#F5C542",
+    "GREEN_360": "#3BA55C",
+    "RED_400": "#ED4245"
+  }
+}
